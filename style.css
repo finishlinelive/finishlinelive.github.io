@@ -39,6 +39,18 @@ section { padding-block: 56px; }
 footer { background: var(--deep); font-size: .95rem; }
 footer .in { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding-block: 24px; }
 footer span { margin-right: auto; }
+/* Company page: the Finish Line Live navy and blue instead of the blackjack green */
+.company { --felt: #0e1329; --deep: #080b1a; --gold: #fcb026; --cream: #eef3fb; --muted: #4a5468; }
+.company a { color: #0b45c4; }
+.company header a, .company footer a { color: #fff; }
+.company .btn { color: #201802; }
+.company .hero .in { grid-template-columns: 1fr; padding-block: 64px 40px; }
+.company .hero .text { max-width: 720px; padding-bottom: 24px; }
+.company .hero p { color: #d5def2; }
+.apps article { border: 1px solid #d5ddeb; border-radius: 20px; padding: 28px; }
+.apps h3 { font-size: 1.35rem; }
+.apps p { margin-bottom: 14px; }
+.apps .status { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
 @media (max-width: 720px) {
   header .name { width: 100%; padding-bottom: 0; }
   .hero .in, .cols, .shot { grid-template-columns: 1fr; }
