@@ -1,17 +1,19 @@
-:root { --felt: #12472a; --deep: #0b2e1b; --gold: #e3bb55; --ink: #16211b; --paper: #fff; --cream: #f7f2e6; --muted: #4d5b53; color-scheme: light; }
+:root { --felt: #12472a; --deep: #0b2e1b; --gold: #e3bb55; --focus: #14663a; --ink: #16211b; --paper: #fff; --cream: #f7f2e6; --muted: #4d5b53; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: #14663a; }
-a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 14px; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
 h3 { font-size: 1.1rem; margin: 0 0 4px; }
-p { margin: 0 0 14px; max-width: 65ch; }
+p { margin: 0 0 14px; max-width: 65ch; text-wrap: pretty; }
 ul { margin: 0; padding-left: 1.2em; }
-li { margin-bottom: 8px; }
+li { margin-bottom: 8px; text-wrap: pretty; }
 .in { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-header, .hero, footer { background: var(--felt); color: #fff; }
+header, .hero, footer { background: var(--felt); color: #fff; --focus: var(--gold); }
+/* Overlap by 1px so the white page can't show between header and hero */
+header { margin-bottom: -1px; }
 header .in { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding-block: 14px; }
 header a, footer a { color: #fff; text-decoration: none; padding: 8px 0; }
 header a:hover, footer a:hover { text-decoration: underline; }
@@ -40,20 +42,28 @@ footer { background: var(--deep); font-size: .95rem; }
 footer .in { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding-block: 24px; }
 footer span { margin-right: auto; }
 /* Company page: the Finish Line Live navy and blue instead of the blackjack green */
-.company { --felt: #0e1329; --deep: #080b1a; --gold: #fcb026; --cream: #eef3fb; --muted: #4a5468; }
+.company { --felt: #0e1329; --deep: #080b1a; --gold: #fcb026; --focus: #0b45c4; --cream: #eef3fb; --muted: #4a5468; }
 .company a { color: #0b45c4; }
 .company header a, .company footer a { color: #fff; }
 .company .btn { color: #201802; }
-.company .hero .in { grid-template-columns: 1fr; padding-block: 64px 40px; }
-.company .hero .text { max-width: 720px; padding-bottom: 24px; }
 .company .hero p { color: #d5def2; }
-.apps article { border: 1px solid #d5ddeb; border-radius: 20px; padding: 28px; }
-.apps h3 { font-size: 1.35rem; }
-.apps p { margin-bottom: 14px; }
-.apps .status { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+.company .hero p:has(.btn) { margin-top: 28px; }
+.company h2 { margin-bottom: 26px; }
+.apps { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+.apps article { position: relative; border: 1px solid #d5ddeb; border-radius: 20px; padding: 28px; }
+.apps .lead { background: var(--cream); border-color: #b9c8e6; }
+.apps .lead:hover { border-color: #0b45c4; }
+.apps .lead .go::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.apps h3 { font-size: 1.35rem; margin-bottom: 8px; }
+.apps .lead h3 { font-size: 1.7rem; line-height: 1.2; }
+.apps p { color: var(--muted); }
+.apps p:last-child { margin-bottom: 0; }
+.apps .status { display: inline-block; background: #dde7fa; color: #12306f; font-size: .9rem; font-weight: 600; padding: 3px 10px; border-radius: 8px; }
+.go { display: inline-block; padding: 10px 0; font-weight: 600; }
+section:target h2 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; text-underline-offset: 8px; }
 @media (max-width: 720px) {
   header .name { width: 100%; padding-bottom: 0; }
-  .hero .in, .cols, .shot { grid-template-columns: 1fr; }
+  .hero .in, .cols, .shot, .apps { grid-template-columns: 1fr; }
   .hero .in { gap: 0; }
   .hero .phone { height: 420px; }
   section { padding-block: 40px; }
